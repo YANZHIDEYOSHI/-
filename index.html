@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>𝚄𝚗𝚋𝚊𝚗𝚍 𝚠𝚑𝚊𝚝𝚜𝚊𝚙𝚙 | 𝙱𝚈 𝐘𝐀𝐍𝐙 & 𝐏𝐑𝐀𝐒𝐘</title>
+<style>
+  :root {
+    --bg:#0a0a0f;
+    --fg:#f1f1f1;
+    --accent:#00ffc8;
+  }
+  * {box-sizing: border-box;}
+  body {
+    margin:0; font-family:'Poppins',sans-serif;
+    background:var(--bg); color:var(--fg);
+    display:flex; flex-direction:column;
+    justify-content:center; align-items:center;
+    min-height:100vh; padding:20px;
+  }
+  .card {
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;
+    padding:25px; width:100%; max-width:420px;
+    box-shadow:0 0 15px rgba(0,255,200,0.15);
+    animation:fadeIn 1.5s ease;
+  }
+  h1 {color:var(--accent);text-align:center;margin-bottom:5px;}
+  label {display:block;margin-top:10px;font-size:14px;color:#bbb;}
+  input,select {
+    width:100%;padding:10px;border-radius:8px;border:none;
+    background:#12121a;color:#fff;font-size:15px;margin-top:5px;
+  }
+  .btn {
+    margin-top:15px;width:100%;padding:12px;border:none;
+    border-radius:10px;background:var(--accent);color:#000;
+    font-weight:bold;cursor:pointer;font-size:15px;
+  }
+  .btn:hover {opacity:.9;}
+  footer {
+    margin-top:25px;text-align:center;font-size:13px;color:#aaa;
+  }
+  a {color:var(--accent);text-decoration:none;}
+  .modal {
+    position:fixed;inset:0;display:flex;justify-content:center;align-items:center;
+    background:rgba(0,0,0,0.85);z-index:99;
+  }
+  .box {
+    background:#101018;padding:20px;border-radius:10px;width:300px;text-align:center;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .logo-container {
+    display:flex;justify-content:center;align-items:center;
+    margin-bottom:10px;
+  }
+  .logo {
+    width:120px;height:auto;border-radius:12px;
+    animation:glow 3s infinite ease-in-out, fadeIn 2s ease;
+  }
+  @keyframes glow {
+    0%,100% {box-shadow:0 0 5px rgba(0,255,200,0.2);}
+    50% {box-shadow:0 0 25px rgba(0,255,200,0.6);}
+  }
+  @keyframes fadeIn {
+    from{opacity:0;transform:translateY(-10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<!-- Modal Password -->
+<div class="modal" id="lockModal">
+  <div class="box">
+    <h3>Masukkan Password</h3>
+    <input type="password" id="pass" placeholder="Password...">
+    <button class="btn" id="enterBtn">Masuk</button>
+    <p style="color:#aaa;font-size:13px;margin-top:10px;"><b></b></p>
+  </div>
+</div>
+
+<!-- Main Card -->
+<div class="card" id="mainCard" style="display:none;">
+  <div class="logo-container">
+    <img class="logo" src="https://i.imgur.com/zbHxMmk.jpg" alt="Logo Yanz Hideyoshi">
+  </div>
+
+  <h1>Unban WhatsApp</h1>
+  <p style="text-align:center;font-size:14px;color:#bbb;">
+    Pilih jenis banding dan masukkan nomor WhatsApp Anda.
+  </p>
+
+  <label>Jenis Banding</label>
+  <select id="jenis">
+    <option value="spam">Spam (Kesalahan Deteksi)</option>
+    <option value="permanent">Blokir Permanen</option>
+    <option value="limit_otp">Limit OTP / Verifikasi</option>
+    <option value="other">Lainnya</option>
+  </select>
+
+  <label>Nomor WhatsApp</label>
+  <input id="nomor" placeholder="+628xxxxxxx">
+
+  <button class="btn" id="sendBtn">Kirim ke Gmail</button>
+</div>
+
+<footer>
+  <p>© 2025 - Web Unban WhatsApp<br>
+  Dibuat oleh <b>𝐘𝐀𝐍𝐙 &𝐏𝐑𝐀𝐒𝐘</b> 🕶️<br>
+  Kontak Admin: <a href="https://t.me/yanzhideyoshi" target="_blank">@yanzhideyoshi</a></p>
+</footer>
+
+<script>
+const PASSWORD = "yanz123";
+
+document.getElementById("enterBtn").addEventListener("click", () => {
+  const val = document.getElementById("pass").value.trim();
+  if (val === PASSWORD) {
+    document.getElementById("lockModal").style.display = "none";
+    document.getElementById("mainCard").style.display = "block";
+  } else {
+    alert("Password salah!");
+  }
+});
+
+const templates = {
+  spam: {
+    subject: "Banding: Akun dibatasi karena spam",
+    body: (nomor) => 
+`Halo Tim WhatsApp,
+
+Saya ingin mengajukan banding untuk nomor ${nomor}.
+Akun saya dibatasi karena dideteksi spam, padahal saya tidak melakukan hal tersebut.
+
+Mohon bantuannya untuk meninjau kembali.
+
+Terima kasih,
+Yanz Hideyoshi`
+  },
+  permanent: {
+    subject: "Banding: Pemblokiran Permanen Akun WhatsApp",
+    body: (nomor) =>
+`Halo Tim WhatsApp,
+
+Nomor saya ${nomor} telah diblokir secara permanen.
+Saya rasa ini adalah kesalahan. Mohon tinjau ulang dan aktifkan kembali akun saya.
+
+Terima kasih,
+Yanz Hideyoshi`
+  },
+  limit_otp: {
+    subject: "Masalah Limit OTP / Verifikasi WhatsApp",
+    body: (nomor) =>
+`Halo Tim WhatsApp,
+
+Saya tidak dapat menerima OTP untuk nomor ${nomor}.
+Mohon bantuan untuk membuka limit OTP agar bisa login kembali.
+
+Terima kasih,
+Yanz Hideyoshi`
+  },
+  other: {
+    subject: "Banding Akun WhatsApp",
+    body: (nomor) =>
+`Halo Tim WhatsApp,
+
+Saya ingin mengajukan banding untuk nomor ${nomor}.
+Mohon bantuannya untuk meninjau ulang akun saya.
+
+Terima kasih,
+Yanz Hideyoshi`
+  }
+};
+
+document.getElementById("sendBtn").addEventListener("click", () => {
+  const nomor = document.getElementById("nomor").value.trim();
+  const jenis = document.getElementById("jenis").value;
+  if (!nomor) return alert("Masukkan nomor WhatsApp terlebih dahulu!");
+
+  const tpl = templates[jenis];
+  const subject = encodeURIComponent(tpl.subject);
+  const body = encodeURIComponent(tpl.body(nomor));
+
+  const gmailURL = `mailto:support@support.whatsapp.com?subject=${subject}&body=${body}`;
+  window.location.href = gmailURL;
+});
+</script>
+</body>
+</html>
